@@ -2,7 +2,7 @@
 {{- /* 保留未列管關聯的分號清單與註解。 */ -}}
 {{- $in := .chezmoi.stdin -}}
 {{- $newline := ternary "\r\n" "\n" (contains "\r\n" $in) -}}
-{{- $managed := printf "inode/directory=org.gnome.Nautilus.desktop;%sx-scheme-handler/discord=vesktop.desktop;" $newline -}}
+{{- $managed := printf "inode/directory=org.gnome.Nautilus.desktop;%sx-scheme-handler/discord=vesktop.desktop" $newline -}}
 {{- $lines := list -}}
 {{- $defaults := false -}}
 {{- $found := false -}}
