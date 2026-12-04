@@ -30,8 +30,7 @@ NC='\033[0m'
       
       flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
       
-      echo -e "${GREEN}Installing Bottles via Flatpak...${NC}"
-      flatpak install --user --noninteractive -y flathub com.usebottles.bottles
+      flatpak install --user --noninteractive -y flathub com.usebottles.bottles{{ if eq .chezmoi.arch "amd64" }} org.vinegarhq.Sober{{ end }}
       
       echo -e "${GREEN}Flatpak setup complete.${NC}"
     else
