@@ -52,6 +52,7 @@ packages:
       - fcitx5-gtk
       - fcitx5-mcbopomofo-git
       - fcitx5-skin-ori-git
+      - flatpak
       - ghostty
       - gpu-screen-recorder
       - handy-bin
