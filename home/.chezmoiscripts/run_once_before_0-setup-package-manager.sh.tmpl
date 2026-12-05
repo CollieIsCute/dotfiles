@@ -46,10 +46,12 @@ MIRRORLIST
 
     echo -e "${GREEN}Configuring pacman settings${NC}"
     sudo sed -i 's/#ParallelDownloads = 5/ParallelDownloads = 10/g' /etc/pacman.conf
+    {{- if and (not (includeTemplate "is_wsl" . | fromJson)) (has "steam" .packages.arch.desktop) }}
     sudo sed -i '/#\[multilib\]/,/#Include/ s/#//' /etc/pacman.conf
     if ! grep -q '^[[:space:]]*\[multilib\]' /etc/pacman.conf; then
       printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' | sudo tee -a /etc/pacman.conf > /dev/null
     fi
+    {{- end }}
     echo -e "${GREEN}Upgrading system packages (including pacman/libalpm)${NC}"
     sudo pacman -Syu --noconfirm
 
