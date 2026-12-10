@@ -29,6 +29,8 @@ AppData/**
 .config/environment.d/**
 .config/hypr
 .config/hypr/**
+.config/lazygit
+.config/lazygit/**
 .config/mimeapps.list
 .config/noctalia
 .config/noctalia/**
