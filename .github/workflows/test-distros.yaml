@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   format:
-    runs-on: ubuntu-latest
+    # The Fish release-4 PPA publishes fish for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       actions: write
