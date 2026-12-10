@@ -24,7 +24,17 @@ jobs:
       - uses: actions/checkout@v7
 
       - uses: jdx/mise-action@v4
-      - uses: fish-shop/install-fish-shell@v2
+
+      - name: Install Fish formatter
+        run: |
+          fish_dir="$(mktemp -d "$RUNNER_TEMP/fish.XXXXXX")"
+          fish_archive="$fish_dir/fish.tar.xz"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$fish_archive" https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-x86_64.tar.xz
+          printf '%s  %s\n' '8f643d10ad1abb0ef7072764c01ceb5cf61b2d373fda400cf60f0bad69b7e095' "$fish_archive" | sha256sum --check
+          tar -xJf "$fish_archive" -C "$fish_dir" fish
+          ln -s fish "$fish_dir/fish_indent"
+          echo "$fish_dir" >> "$GITHUB_PATH"
 
       - name: Format sources
         run: bash .github/scripts/format.sh

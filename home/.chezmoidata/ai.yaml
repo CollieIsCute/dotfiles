@@ -1,6 +1,10 @@
 ai:
   claude:
     marketplaces:
+      cursor-plugins:
+        source:
+          source: github
+          repo: cursor/plugins
       i-have-adhd:
         source:
           source: github
@@ -8,6 +12,7 @@ ai:
         autoUpdate: true
     plugins:
       i-have-adhd@i-have-adhd: true
+      pstack@cursor-plugins: true
 
   codex:
     marketplaces:
