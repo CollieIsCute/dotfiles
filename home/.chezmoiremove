@@ -8,6 +8,7 @@
 .config/alacritty/catppuccin-mocha.toml
 .config/kitty/themes/catppuccin-macchiato.conf
 .config/fish/completions/voxtype-mode.fish
+.config/fish/completions/wo.fish
 .config/fish/functions/voxtype-mode.fish
 .config/fish/functions/voxtype-post-process.fish
 .config/voxtype
