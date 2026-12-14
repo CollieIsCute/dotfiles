@@ -7,6 +7,7 @@
 .config/opencode
 .config/alacritty/catppuccin-mocha.toml
 .config/kitty/themes/catppuccin-macchiato.conf
+.config/fish/completions/manp.fish
 .config/fish/completions/voxtype-mode.fish
 .config/fish/functions/voxtype-mode.fish
 .config/fish/functions/voxtype-post-process.fish
