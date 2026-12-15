@@ -135,7 +135,8 @@ chezmoi theme IMAGE
 | `prefix v` (copy mode) | begin selection |
 | `prefix C-v` (copy mode) | rectangle toggle |
 | `prefix y` (copy mode) | copy + cancel |
-| `C-←/↓/↑/→` | resize pane (smart-splits) |
+| `Ctrl+H/J/K/L` | focus the pane or Neovim split to the left/down/up/right |
+| `Alt+H/J/K/L` | resize the pane or Neovim split left/down/up/right |
 | `prefix I` | install plugins (TPM) |
 | `prefix U` | update plugins (TPM) |
 
