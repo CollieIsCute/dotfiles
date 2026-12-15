@@ -85,7 +85,7 @@ jobs:
   macos:
     needs: format
     if: needs.format.outputs.changed == 'false'
-    name: macos:27
+    name: macos:latest
     runs-on: xcode-27
     steps:
       - run: brew update && brew install chezmoi
