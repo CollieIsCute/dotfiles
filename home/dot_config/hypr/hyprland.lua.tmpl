@@ -89,9 +89,6 @@ hl.env("HYPRCURSOR_SIZE",              "24")
 hl.env("XCURSOR_THEME",                "Catppuccin Mocha Green")
 hl.env("XCURSOR_SIZE",                 "24")
 
--- Electron/Wayland support
-hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
-
 -- GTK / Qt theme integration
 hl.env("QT_QPA_PLATFORMTHEME",         "qt6ct")
 
@@ -327,6 +324,7 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd(noctalia .. " media toggle"),   { lock
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd(noctalia .. " media toggle"),   { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd(noctalia .. " media previous"), { locked = true })
 
+require("sober-99-nights")
 
 ----------------------------------
 ---- WINDOWS AND WORKSPACES ----
