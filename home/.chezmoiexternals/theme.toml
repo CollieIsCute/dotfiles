@@ -1,12 +1,3 @@
-# Codex reads the Agent Skills mirror. Keep the sibling skills for Poteto's playbooks.
-[".agents/skills/pstack"]
-type = "archive"
-url = "https://codeload.github.com/backnotprop/pstack/tar.gz/c1a4e9f5775f9230341c4863b8cbf2be90d668d8"
-exact = true
-stripComponents = 1
-include = ["*/LICENSE", "*/README.md", "*/agents/**", "*/assets/**", "*/docs/**", "*/mirror-assets/**", "*/skills/**"]
-checksum.sha256 = "62d13b9e4acf8c600e26f71255f0eb9868530c297a5f0eafb929fb843d69ebd1"
-
 {{ if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "windows") -}}
 [".config/matugen/templates/matugen-themes"]
 type = "archive"
@@ -48,12 +39,4 @@ filter.args = ["-e", "s/matugen/noctalia/g", "-e", "s/\\.dark/.default/g"]
 filter.command = "powershell"
 filter.args = ["-NoProfile", "-Command", "$input -replace 'matugen','noctalia' -replace '\\.dark','.default'"]
 {{ end -}}
-{{ end -}}
-{{ if eq .chezmoi.os "darwin" -}}
-["Applications/Workspace Status.app"]
-type = "archive"
-url = "https://github.com/Li-RC/workspace-status/releases/download/v1.2.1/WorkspaceStatus-1.2.1-macOS-arm64.zip"
-stripComponents = 1
-exact = true
-checksum.sha256 = "542d485753ada900fbafb261758800a5d6e71db8d10be0335a1cc67474e9270e"
 {{ end -}}
