@@ -43,10 +43,6 @@ scheme = "Synced"
 GREETER_TOML
 sudo install -o greeter -g greeter -m 0644 "${tmpdir}/greeter.toml" "${greeter_state_dir}/greeter.toml"
 
-# Current noctalia-greeter reads greeter.toml. Remove the old flat config so
-# future debugging does not mistake stale state for active configuration.
-sudo rm -f "${greeter_state_dir}/greeter.conf"
-
 if command -v noctalia >/dev/null 2>&1; then
   if noctalia_msg greeter-sync >/dev/null 2>&1; then
     echo -e "${GREEN}Noctalia Greeter appearance sync requested.${NC}"
