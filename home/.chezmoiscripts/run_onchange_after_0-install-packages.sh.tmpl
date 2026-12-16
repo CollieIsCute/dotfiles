@@ -12,7 +12,6 @@ NC='\033[0m'
   {{- $osid := .chezmoi.osRelease.id -}}
   {{- $isWSL := includeTemplate "is_wsl" . | fromJson -}}
   {{ if eq $osid "arch" }}
-    sudo rm -f /etc/lsb-release
     echo -e "${GREEN}Installing packages for {{ $osid }}...${NC}"
     {{ if .packages.arch.paru }}
     # Use -Syu to ensure system is up-to-date and libalpm version matches paru
