@@ -4,17 +4,12 @@
 .config/nvim/lazyvim.json
 .config/hypr/hyprland.conf
 .config/cursor-flags.conf
-.config/opencode
 .config/alacritty/catppuccin-mocha.toml
 .config/kitty/themes/catppuccin-macchiato.conf
 .config/fish/completions/voxtype-mode.fish
 .config/fish/completions/wo.fish
 .config/fish/functions/voxtype-mode.fish
 .config/fish/functions/voxtype-post-process.fish
-.config/voxtype
-.cache/voxtype
-.local/libexec/voxtype
-.local/share/voxtype
 {{ if eq .chezmoi.os "linux" }}
 .config/code-flags.conf
 .config/environment.d/10-nvidia-sync.conf
@@ -39,7 +34,4 @@
 {{ end }}
 {{ if eq .chezmoi.os "darwin" }}
 .config/sketchybar/plugins/native-items.sh
-Library/Application Support/voxtype
-Library/Caches/voxtype
-Library/Logs/voxtype
 {{ end }}
