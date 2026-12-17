@@ -33,8 +33,25 @@
 {{ end }}
 {{ end }}
 {{ if eq .chezmoi.os "darwin" }}
-.config/sketchybar
-.cache/sketchybar
+.config/sketchybar/colors.sh
+.config/sketchybar/colors.sh.tera
+.config/sketchybar/icons/claude.png
+.config/sketchybar/icons/codex.png
+.config/sketchybar/menu-bar-events.swift
+.config/sketchybar/plugins/clock.sh
+.config/sketchybar/plugins/codexbar.sh
+.config/sketchybar/plugins/input-source.sh
+.config/sketchybar/plugins/native-items.sh
+.config/sketchybar/plugins/native-menu.sh
+.config/sketchybar/plugins/network.sh
+.config/sketchybar/plugins/stats.sh
+.config/sketchybar/plugins/volume.sh
+.config/sketchybar/plugins/workspace.sh
+.config/sketchybar/sketchybarrc
+.config/sketchybar/status-items.swift
+.cache/sketchybar/codexbar.lock
+.cache/sketchybar/menu-events.lock
+.cache/sketchybar/workspaces.lock
 .local/bin/sb-menu-events
 .local/bin/sb-status-items
 {{ end }}
