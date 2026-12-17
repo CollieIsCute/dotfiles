@@ -1,7 +1,6 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/bin/sh
 set -eu
-# Apply native menu bar preferences before starting the apps.
 defaults write com.steipete.codexbar mergeIcons -bool false
 defaults write com.stonerl.Thaw EnableNativeAppHiding -bool true
 defaults write local.WorkspaceStatus compactViewEnabled -bool true
