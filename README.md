@@ -53,14 +53,12 @@ On a new MacBook, `chezmoi apply` assigns Thaw's **Native Menu Bar** profile to
 the built-in display. Existing display and Space assignments stay local.
 If the lid was closed, open it and run `chezmoi apply` again.
 
-In **Thaw → Settings → Privacy**, grant **Accessibility** and select only the
-file requested for **Menu Bar Layout Access**. Leave **Control Center App List**,
-**Screen Recording** and **Full Disk Access** off.
+In **Thaw → Settings → Privacy**, grant **Accessibility**. For **Menu Bar Layout
+Access** and **Control Center App List**, select only the file each prompt names.
+Keep **Native** hiding on so the camera indicator and Live Activities stay visible.
 
-Thaw's **Full** hiding mode also hides Live Activities and the camera indicator
-from the menu bar while items are hidden. This profile skips wallpaper tinting.
-When upgrading, quit Thaw before `chezmoi apply` and reopen it afterward.
-Revoke unneeded permissions separately on each Mac.
+This profile does not use wallpaper tinting. You can turn off **Screen Recording**
+and **Full Disk Access** for Thaw on each Mac. Reopen Thaw after changing permissions.
 
 ## Dropbox (Linux)
 
