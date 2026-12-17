@@ -21,7 +21,6 @@ after-startup-command = [
     'exec-and-forget open -gja CodexBar',
     'exec-and-forget open -gja Stats',
     'exec-and-forget open -gja Thaw',
-    'exec-and-forget open -gj "$HOME/Applications/Workspace Status.app"',
 ]
 
 # Neutralize macOS "Hide Application" (Cmd+H) since we use Cmd+H for focus
