@@ -1,0 +1,47 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $profiles := .chezmoi.stdin | default "[]" | mustFromJson -}}
+{{- $native := dict
+  "id" "B6098569-F0A2-4839-927C-F0224C64B547"
+  "name" "Native Menu Bar"
+  "createdAt" "2026-11-15T21:10:23Z"
+  "modifiedAt" "2026-11-15T22:16:37Z"
+  "reappliesAtLaunchSetting" true
+  "keepsLayoutChangesSetting" false
+-}}
+{{- $claimed := dict -}}
+{{- $changed := true -}}
+{{- range $profiles -}}
+  {{- with get . "associatedDisplayUUID" -}}
+    {{- $_ := set $claimed (upper .) true -}}
+  {{- end -}}
+  {{- if eq (upper .id) (upper $native.id) -}}
+    {{- $native = . -}}
+    {{- $changed = false -}}
+  {{- end -}}
+{{- end -}}
+{{- if $changed -}}
+  {{- $profiles = append $profiles $native -}}
+{{- end -}}
+{{- if not (or (get $native "associatedDisplayUUID") (get $native "associatedSpaceKey")) -}}
+  {{- $display := output "swift" "-e" `
+import Cocoa
+for screen in NSScreen.screens {
+    guard let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID,
+          CGDisplayIsBuiltin(id) != 0, CGDisplayIsActive(id) != 0,
+          let uuid = CGDisplayCreateUUIDFromDisplayID(id)?.takeRetainedValue(),
+          let value = CFUUIDCreateString(nil, uuid) else { continue }
+    let binding = ["associatedDisplayUUID": value as String, "associatedDisplayName": screen.localizedName]
+    print(String(decoding: try JSONEncoder().encode(binding), as: UTF8.self))
+    break
+}
+` | trim | default "{}" | mustFromJson -}}
+  {{- if and $display (not (hasKey $claimed (upper $display.associatedDisplayUUID))) -}}
+    {{- $_ := mergeOverwrite $native $display -}}
+    {{- $changed = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if $changed -}}
+{{ $profiles | toPrettyJson }}
+{{- else -}}
+{{ .chezmoi.stdin }}
+{{- end -}}
