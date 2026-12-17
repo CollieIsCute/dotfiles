@@ -49,10 +49,9 @@ chezmoi theme IMAGE
 
 ## Menu bar (macOS)
 
-Thaw uses the wallpaper's average color. On a new MacBook, `chezmoi apply`
-assigns **Native Menu Bar** to the built-in display. Existing display and Space
-assignments stay local. If the lid was closed, open it and run `chezmoi apply` again.
-If macOS covers the tint, turn off **Show menu bar background** in System Settings.
+1. On a MacBook, open the lid and run `chezmoi apply`.
+2. In **Thaw → Settings → Privacy**, grant **Accessibility**.
+3. For **Menu Bar Layout Access** and **Control Center App List**, select only the file each prompt names.
 
 ## Dropbox (Linux)
 
