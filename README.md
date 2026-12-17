@@ -47,6 +47,11 @@ Change the wallpaper and colors on Linux / macOS, or generate colors on Windows:
 chezmoi theme IMAGE
 ```
 
+## Menu bar (macOS)
+
+In Thaw, assign the **Native Menu Bar** profile to your display once on each Mac.
+Thaw keeps the display assignment locally.
+
 ## Dropbox (Linux)
 
 - On a new machine with `dropbox-cli` installed, run `env -u DISPLAY -u WAYLAND_DISPLAY dropbox-cli start` and open the printed URL.

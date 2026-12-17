@@ -1,0 +1,47 @@
+{{- $order := dict
+  "visible" (list
+    "com.stonerl.Thaw:Thaw.ControlItem.Visible"
+    "com.steipete.codexbar:CodexBar.StatusItem.codex"
+    "com.steipete.codexbar:CodexBar.StatusItem.claude"
+    "com.apple.TextInputMenuAgent:Item-0"
+    "com.apple.MenuBarAgent:com.apple.menuextra.battery"
+    "com.apple.MenuBarAgent:com.apple.menuextra.wifi"
+    "com.apple.campo:Spotlight"
+    "com.apple.systemuiserver:Siri"
+    "com.apple.MenuBarAgent:com.apple.menuextra.controlcenter"
+    "local.WorkspaceStatus:Workspace Status"
+    "com.apple.MenuBarAgent:com.apple.menuextra.clock"
+  )
+  "hidden" (list
+    "art.ginzburg.MiddleClick:Item-0"
+    "eu.exelban.Stats:Item-3"
+    "eu.exelban.Stats:Item-2"
+    "eu.exelban.Stats:Item-1"
+    "bobko.aerospace:Item"
+    "com.apple.MenuBarAgent:com.apple.menuextra.focusmode"
+  )
+-}}
+{{- $sections := dict -}}
+{{- range $section, $items := $order -}}
+  {{- range $items -}}
+    {{- $_ := set $sections . $section -}}
+  {{- end -}}
+{{- end -}}
+{
+  "id": "B6098569-F0A2-4839-927C-F0224C64B547",
+  "name": "Native Menu Bar",
+  "createdAt": "2026-11-15T21:10:23Z",
+  "modifiedAt": "2026-11-15T22:16:37Z",
+  "spacingApplyMode": "relaunchApps",
+  "menuBarLayout": {
+    "itemOrder": {{ $order | toJson }},
+    "savedSectionOrder": {{ $order | toJson }},
+    "itemSectionMap": {{ $sections | toJson }},
+    "newItemsPlacement": { "relation": "sectionDefault", "sectionKey": "hidden" },
+    "pinnedAlwaysHiddenBundleIDs": [],
+    "pinnedHiddenBundleIDs": [],
+    "customNames": {},
+    "itemHotkeys": {},
+    "itemGroups": { "groups": [], "suppressedAutomaticNamespaces": [], "version": 1 }
+  }
+}
