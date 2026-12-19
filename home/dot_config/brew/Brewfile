@@ -61,6 +61,5 @@ cask "qmk-toolbox"
 cask "signal"
 cask "stats"
 cask "telegram"
-cask "thaw@beta"
 cask "vesktop"
 cask "windwords/vchewing/vchewing", trusted: true
