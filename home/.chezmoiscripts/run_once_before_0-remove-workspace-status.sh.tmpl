@@ -28,24 +28,49 @@ reject_links "$cache" "$cache/external" "$zip" "$HOME" "$HOME/Applications" "$ap
 digest=$(shasum -a 256 < "$zip")
 [[ ${digest%% *} == 542d485753ada900fbafb261758800a5d6e71db8d10be0335a1cc67474e9270e ]] ||
     skip "The cached download differs from version 1.2.1."
+binary="$app/Contents/MacOS/WorkspaceStatus"
+legacy=b6d385ec28ff5587d0dc28636f86798360752cbdb746b906894b2f46c304d02e
+state={{ .chezmoi.config.persistentState | shellQuote }}
+state=${state:-"${CHEZMOI_CONFIG_FILE%/*}/chezmoistate.boltdb"}
+[[ -f $state ]] || skip "No chezmoi state."
+
+# apply locks the live database until all scripts finish.
+entry=$(
+    snapshot=$(mktemp) || exit 1
+    trap 'rm -f "$snapshot"' EXIT
+    cp "$state" "$snapshot" &&
+        "$CHEZMOI_EXECUTABLE" --persistent-state "$snapshot" state get --bucket entryState --key "$binary"
+)
+[[ -n $entry && $(plutil -extract contentsSHA256 raw -o - - <<< "$entry") == "$legacy" ]] ||
+    skip "No matching chezmoi installation record."
+
+prefs="$HOME/Library/Preferences"
+reject_links "$HOME/Library" "$prefs" "$prefs/$id.plist" "$HOME/.Trash"
 if [[ ! -e $app ]]; then
+    if [[ -f $prefs/$id.plist ]] && python3 - "$prefs/$id.plist" <<'PYTHON'
+import plistlib
+import sys
+
+with open(sys.argv[1], "rb") as f:
+    settings = plistlib.load(f)
+sys.exit(settings != {"compactViewEnabled": True, "dockBadgesEnabled": False, "menuBarPosition": "system"})
+PYTHON
+    then
+        defaults delete "$id"
+    fi
     rm "$zip"
     exit 0
 fi
 
 info="$app/Contents/Info.plist"
-binary="$app/Contents/MacOS/WorkspaceStatus"
 reject_links "$app/Contents" "$info" "$app/Contents/MacOS" "$binary"
 [[ -f $info && -f $binary ]] || skip "The app bundle is incomplete."
 bundle=$(plutil -extract CFBundleIdentifier raw -o - "$info") || skip "Invalid Info.plist."
 [[ $bundle == "$id" ]] || skip "The bundle identifier differs."
 digest=$(shasum -a 256 < "$binary")
-[[ ${digest%% *} == b6d385ec28ff5587d0dc28636f86798360752cbdb746b906894b2f46c304d02e ]] ||
+[[ ${digest%% *} == "$legacy" ]] ||
     skip "The executable differs from Workspace Status 1.2.1 (16)."
 codesign --verify --strict "$app" || skip "The app bundle has changed."
-
-prefs="$HOME/Library/Preferences"
-reject_links "$HOME/Library" "$prefs" "$prefs/$id.plist" "$HOME/.Trash"
 
 trash=$(mktemp -d "$HOME/.Trash/Workspace Status.XXXXXXXX")
 trap 'rmdir "$trash"' EXIT

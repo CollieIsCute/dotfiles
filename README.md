@@ -58,7 +58,7 @@ chezmoi theme IMAGE
 1. In Workspace Status, turn off **Settings > General > Launch at login**.
 2. Run `chezmoi apply`. If prompted, allow your terminal to control System Events.
    The one-time migration moves the matching app to the Trash and resets its preferences and Accessibility permission.
-   It skips the app if the original chezmoi download is missing or the build differs.
+   It skips the app if the original download or chezmoi installation record is missing, or if the build differs.
 3. Check **System Settings > General > Login Items & Extensions**. Remove any remaining Workspace Status entry.
 4. After the migration, run `python3 scripts/forget-workspace-status.py` from this repository to clear the old HTTP cache entries and file records. The command needs the state lock that `chezmoi apply` holds.
 

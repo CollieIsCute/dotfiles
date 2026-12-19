@@ -10,8 +10,8 @@ if sys.platform != "darwin":
 
 app = Path.home() / "Applications/Workspace Status.app"
 prefs = Path.home() / "Library/Preferences/local.WorkspaceStatus.plist"
-if any(os.path.lexists(path) for path in (app, prefs)):
-    sys.exit("Workspace Status or its preferences still exist. No records removed.")
+if os.path.lexists(app):
+    sys.exit("Workspace Status still exists. No records removed.")
 
 bucket = ["--bucket", "entryState"]
 entries = json.loads(subprocess.check_output(["chezmoi", "state", "get-bucket", *bucket]))
@@ -38,5 +38,6 @@ if http.is_dir() and not http.is_symlink():
                 os.unlink(name, dir_fd=fd)
 
 for key in entries:
-    if key in (str(app), str(prefs)) or key.startswith(str(app) + "/"):
+    removed_prefs = key == str(prefs) and not os.path.lexists(prefs)
+    if removed_prefs or key == str(app) or key.startswith(str(app) + "/"):
         subprocess.run(["chezmoi", "state", "delete", *bucket, "--key", key], check=True)

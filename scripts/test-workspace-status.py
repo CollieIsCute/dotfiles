@@ -1,5 +1,6 @@
 import hashlib
 import os
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -44,9 +45,9 @@ with tempfile.TemporaryDirectory() as tmp:
     config.touch()
     env = {"HOME": str(home), "PATH": f"{bin_dir}:/usr/bin:/bin:/usr/sbin:/sbin", "TMPDIR": tmp}
 
-    def apply(status="0", state="state.boltdb"):
+    def apply(status="0", state="state.boltdb", source=src):
         return subprocess.run(
-            [shutil.which("chezmoi"), "-S", src, "-D", home, "-c", config, "--cache", cache,
+            [shutil.which("chezmoi"), "-S", source, "-D", home, "-c", config, "--cache", cache,
              "--persistent-state", root / state, "apply"],
             cwd=home, env=dict(env, OSA_STATUS=status),
         )
@@ -54,8 +55,27 @@ with tempfile.TemporaryDirectory() as tmp:
     def install():
         subprocess.run(["unzip", "-qo", archive, "-d", app.parent], check=True)
         shutil.copy(archive, download)
-        prefs.write_text("legacy")
+        prefs.write_bytes(plistlib.dumps({
+            "compactViewEnabled": True, "dockBadgesEnabled": False, "menuBarPosition": "system",
+        }))
 
+    install()
+    apply(state="unmanaged.boltdb").check_returncode()
+    assert app.exists() and prefs.exists() and not (home / "calls").exists()
+
+    legacy = root / "old"
+    binary = Path("Applications/Workspace Status.app/Contents/MacOS/WorkspaceStatus")
+    target = legacy / binary.parent / "executable_WorkspaceStatus"
+    target.parent.mkdir(parents=True)
+    shutil.copy(home / binary, target)
+    for state in ("manual.boltdb", "changed.boltdb", "state.boltdb", "removed.boltdb"):
+        apply(state=state, source=legacy).check_returncode()
+
+    app.rename(root / "removed.app")
+    apply(state="removed.boltdb").check_returncode()
+    assert not prefs.exists() and not download.exists()
+    assert "osascript" not in (home / "calls").read_text()
+    (home / "calls").unlink()
     install()
     download.unlink()
     apply(state="manual.boltdb").check_returncode()
