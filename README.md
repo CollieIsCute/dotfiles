@@ -53,9 +53,9 @@ Start a new Codex session after changing the wallpaper.
 
 ## Menu bar (macOS)
 
-1. On a MacBook, open the lid and run `chezmoi apply`.
-2. In **Thaw → Settings → Privacy**, grant **Accessibility**.
-3. For **Menu Bar Layout Access** and **Control Center App List**, select only the file each prompt names.
+AeroSpace displays workspaces in the menu bar with `i3Ordered`.
+Choose which apps to show in **System Settings > Menu Bar**.
+Hold Command and drag an icon to move it.
 
 ## Dropbox (Linux)
 
