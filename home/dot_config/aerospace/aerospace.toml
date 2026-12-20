@@ -20,7 +20,6 @@ auto-reload-config = true
 after-startup-command = [
     'exec-and-forget open -gja CodexBar',
     'exec-and-forget open -gja Stats',
-    'exec-and-forget open -gja Thaw',
 ]
 
 # Neutralize macOS "Hide Application" (Cmd+H) since we use Cmd+H for focus
