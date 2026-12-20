@@ -102,13 +102,14 @@ Press `Esc` to cancel before recording. On Linux and macOS, omit `Shift` to copy
 
 | Platform | Start | Stop | Default folder |
 |---|---|---|---|
-| Hyprland with Noctalia | Drag the rectangle. Recording starts when you release. | `SUPER+CTRL+R` | `~/Videos/Recordings` |
+| Hyprland with Noctalia | Drag the rectangle. Recording starts when you release. | Press `Alt+Shift+P` again. | `~/Videos/Recordings` |
 | [macOS](https://support.apple.com/en-us/102618) with AeroSpace | Choose **Record Selected Portion**, adjust the area and click **Record**. | `Cmd+Control+Esc` | Desktop |
 | [Windows 11](https://support.microsoft.com/en-gb/windows/apps/use-snipping-tool-to-capture-screenshots) | Drag the rectangle and click **Start**. | Click **Stop** in Snipping Tool. | Videos > Screen Recordings |
 
 On Linux, keep Noctalia's **Screen Recorder** plugin enabled. The region picker uses `slurp`.
 Arch installs GPU Screen Recorder. On Ubuntu, install `gpu-screen-recorder-cli` if available
-or use the `com.dec05eba.gpu_screen_recorder` Flatpak. Stop any replay buffer before recording.
+or use the `com.dec05eba.gpu_screen_recorder` Flatpak. The shortcut leaves an active replay
+buffer running. Save your clip and stop the buffer before starting a recording.
 Avoid running a second GPU Screen Recorder process. Noctalia can stop both recordings.
 
 To save the last 30 seconds on Linux, enable replay in **Settings > Plugins > Screen Recorder**.
