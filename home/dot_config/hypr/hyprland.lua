@@ -250,7 +250,7 @@ end)
 
 hl.bind(secondMod .. " + P", hl.dsp.exec_cmd(noctalia .. " screenshot-region"))
 local recorder = noctalia .. " plugin noctalia/screen_recorder:service all "
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(recorder .. "start region"))
+hl.bind(secondMod .. " + SHIFT + P", hl.dsp.exec_cmd(recorder .. "start region"))
 hl.bind(mainMod .. " + " .. thirdMod .. " + R", hl.dsp.exec_cmd(recorder .. "stop"))
 
 -- Focus

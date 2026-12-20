@@ -97,8 +97,8 @@ in `~/.config/sunshine/sunshine.conf` selects the Hyprland screencopy interface.
 
 ### Record a region
 
-Press `Super+Shift+R` on Linux, `Cmd+Shift+R` on macOS or `Win+Shift+R` on Windows.
-Press `Esc` to cancel before recording.
+Press `Alt+Shift+P` on Linux and Windows or `Option+Shift+P` on macOS.
+Press `Esc` to cancel before recording. On Linux and macOS, omit `Shift` to copy a screenshot instead.
 
 | Platform | Start | Stop | Default folder |
 |---|---|---|---|
@@ -115,8 +115,10 @@ To save the last 30 seconds on Linux, enable replay in **Settings > Plugins > Sc
 Right-click the [recorder](https://github.com/noctalia-dev/official-plugins/tree/main/screen_recorder) in the bar to start buffering.
 Right-click again to save a clip. Left-click to stop. Set the plugin source to **Region** to buffer a rectangle.
 
-On macOS, allow screen recording for AeroSpace if prompted. This shortcut overrides browser hard reload.
-On Windows, use the current Snipping Tool on the host, including when you work inside WSL.
+On macOS, allow screen recording for AeroSpace if prompted. `Cmd+Shift+R` stays available in Brave.
+On Windows 11, the **Record Region (dotfiles)** Start menu shortcut opens the
+[Snipping Tool recording overlay](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-snipping-tool).
+Use the current Snipping Tool on the host, including when working in WSL. The built-in `Win+Shift+R` also works.
 
 ### Hyprland (Wayland)
 
