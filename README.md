@@ -53,6 +53,22 @@ AeroSpace displays workspaces in the menu bar with `i3Ordered`.
 Choose which apps to show in **System Settings > Menu Bar**.
 Hold Command and drag an icon to move it.
 
+## Sunshine (Hyprland)
+
+Use the [Sunshine user service](https://docs.lizardbyte.dev/projects/sunshine/latest/md_docs_2getting__started.html) after logging into Hyprland.
+An SSH login alone does not start a local desktop. Noctalia runs inside Hyprland.
+If an old system service already runs Sunshine at boot, stop and disable it first.
+Run these commands as the desktop user.
+
+```sh
+systemctl --user enable --now app-dev.lizardbyte.app.Sunshine.service
+journalctl --user -b -u app-dev.lizardbyte.app.Sunshine.service
+```
+
+Check for a display and a working encoder before pairing Moonlight.
+If the portal waits for a local screen selection, [`capture = wlr`](https://docs.lizardbyte.dev/projects/sunshine/master/md_docs_2configuration.html#capture)
+in `~/.config/sunshine/sunshine.conf` selects the Hyprland screencopy interface. Restart the user service after editing.
+
 ## Dropbox (Linux)
 
 - On a new machine with `dropbox-cli` installed, run `env -u DISPLAY -u WAYLAND_DISPLAY dropbox-cli start` and open the printed URL.
@@ -78,6 +94,29 @@ Hold Command and drag an icon to move it.
 ## Keymappings
 
 `$SUPER` = Windows / Cmd key. `$ALT` = Option / Meta. `$CTRL` = Control.
+
+### Record a region
+
+Press `Super+Shift+R` on Linux, `Cmd+Shift+R` on macOS or `Win+Shift+R` on Windows.
+Press `Esc` to cancel before recording.
+
+| Platform | Start | Stop | Default folder |
+|---|---|---|---|
+| Hyprland with Noctalia | Drag the rectangle. Recording starts when you release. | `SUPER+CTRL+R` | `~/Videos/Recordings` |
+| [macOS](https://support.apple.com/en-us/102618) with AeroSpace | Choose **Record Selected Portion**, adjust the area and click **Record**. | `Cmd+Control+Esc` | Desktop |
+| [Windows 11](https://support.microsoft.com/en-gb/windows/apps/use-snipping-tool-to-capture-screenshots) | Drag the rectangle and click **Start**. | Click **Stop** in Snipping Tool. | Videos > Screen Recordings |
+
+On Linux, keep Noctalia's **Screen Recorder** plugin enabled. The region picker uses `slurp`.
+Arch installs GPU Screen Recorder. On Ubuntu, install `gpu-screen-recorder-cli` if available
+or use the `com.dec05eba.gpu_screen_recorder` Flatpak. Stop any replay buffer before recording.
+Avoid running a second GPU Screen Recorder process. Noctalia can stop both recordings.
+
+To save the last 30 seconds on Linux, enable replay in **Settings > Plugins > Screen Recorder**.
+Right-click the [recorder](https://github.com/noctalia-dev/official-plugins/tree/main/screen_recorder) in the bar to start buffering.
+Right-click again to save a clip. Left-click to stop. Set the plugin source to **Region** to buffer a rectangle.
+
+On macOS, allow screen recording for AeroSpace if prompted. This shortcut overrides browser hard reload.
+On Windows, use the current Snipping Tool on the host, including when you work inside WSL.
 
 ### Hyprland (Wayland)
 

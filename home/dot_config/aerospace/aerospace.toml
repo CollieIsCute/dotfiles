@@ -107,6 +107,8 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     # ── Fullscreen ─────────────────────────────────
     cmd-enter = 'fullscreen'
 
+    cmd-shift-r = 'exec-and-forget /usr/sbin/screencapture -iU -J video -p'
+
     # ── Float toggle ───────────────────────────────
     cmd-shift-space = 'layout floating tiling'
 

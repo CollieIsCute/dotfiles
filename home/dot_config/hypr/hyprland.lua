@@ -248,8 +248,10 @@ hl.bind("SHIFT + code:191", function()
   hl.exec_cmd("handy --toggle-transcription")
 end)
 
--- Screenshot
 hl.bind(secondMod .. " + P", hl.dsp.exec_cmd(noctalia .. " screenshot-region"))
+local recorder = noctalia .. " plugin noctalia/screen_recorder:service all "
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(recorder .. "start region"))
+hl.bind(mainMod .. " + " .. thirdMod .. " + R", hl.dsp.exec_cmd(recorder .. "stop"))
 
 -- Focus
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
