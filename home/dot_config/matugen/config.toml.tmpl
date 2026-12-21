@@ -8,7 +8,7 @@ set = true
 
 {{ if eq .chezmoi.os "darwin" -}}
 [templates.kitty]
-input_path = "~/.config/matugen/templates/kitty-colors.conf"
+input_path = "~/.config/matugen/templates/matugen-themes/kitty-colors.conf"
 output_path = "~/.config/kitty/themes/noctalia.conf"
 post_hook = "sh -c 'pkill -USR1 -u \"$(id -u)\" -x kitty || test \"$?\" -eq 1'"
 
