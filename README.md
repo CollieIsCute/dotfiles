@@ -53,22 +53,6 @@ AeroSpace displays workspaces in the menu bar with `i3Ordered`.
 Choose which apps to show in **System Settings > Menu Bar**.
 Hold Command and drag an icon to move it.
 
-## Sunshine (Hyprland)
-
-Use the [Sunshine user service](https://docs.lizardbyte.dev/projects/sunshine/latest/md_docs_2getting__started.html) after logging into Hyprland.
-An SSH login alone does not start a local desktop. Noctalia runs inside Hyprland.
-If an old system service already runs Sunshine at boot, stop and disable it first.
-Run these commands as the desktop user.
-
-```sh
-systemctl --user enable --now app-dev.lizardbyte.app.Sunshine.service
-journalctl --user -b -u app-dev.lizardbyte.app.Sunshine.service
-```
-
-Check for a display and a working encoder before pairing Moonlight.
-If the portal waits for a local screen selection, [`capture = wlr`](https://docs.lizardbyte.dev/projects/sunshine/master/md_docs_2configuration.html#capture)
-in `~/.config/sunshine/sunshine.conf` selects the Hyprland screencopy interface. Restart the user service after editing.
-
 ## Dropbox (Linux)
 
 - On a new machine with `dropbox-cli` installed, run `env -u DISPLAY -u WAYLAND_DISPLAY dropbox-cli start` and open the printed URL.
@@ -97,29 +81,17 @@ in `~/.config/sunshine/sunshine.conf` selects the Hyprland screencopy interface.
 
 ### Record a region
 
-Press `Alt+Shift+P` on Linux and Windows or `Option+Shift+P` on macOS.
-Press `Esc` to cancel before recording. On Linux and macOS, omit `Shift` to copy a screenshot instead.
+Press `Alt+Shift+P` on Linux or Windows, or `Option+Shift+P` on macOS. Press `Esc` to cancel the selection.
 
 | Platform | Start | Stop | Default folder |
 |---|---|---|---|
-| Hyprland with Noctalia | Drag the rectangle. Recording starts when you release. | Press `Alt+Shift+P` again. | `~/Videos/Recordings` |
-| [macOS](https://support.apple.com/en-us/102618) with AeroSpace | Choose **Record Selected Portion**, adjust the area and click **Record**. | `Cmd+Control+Esc` | Desktop |
-| [Windows 11](https://support.microsoft.com/en-gb/windows/apps/use-snipping-tool-to-capture-screenshots) | Drag the rectangle and click **Start**. | Click **Stop** in Snipping Tool. | Videos > Screen Recordings |
+| Hyprland | Drag to select, then release. | Press `Alt+Shift+P` again. | `~/Videos/Recordings` |
+| macOS | Choose **Record Selected Portion**, then click **Record**. | `Cmd+Control+Esc` | Desktop |
+| Windows 11 | Select an area, then click **Start**. | Click **Stop** in Snipping Tool. | Videos > Screen Recordings |
 
-On Linux, keep Noctalia's **Screen Recorder** plugin enabled. The region picker uses `slurp`.
-Arch installs GPU Screen Recorder. On Ubuntu, install `gpu-screen-recorder-cli` if available
-or use the `com.dec05eba.gpu_screen_recorder` Flatpak. The shortcut leaves an active replay
-buffer running. Save your clip and stop the buffer before starting a recording.
-Avoid running a second GPU Screen Recorder process. Noctalia can stop both recordings.
-
-To save the last 30 seconds on Linux, enable replay in **Settings > Plugins > Screen Recorder**.
-Right-click the [recorder](https://github.com/noctalia-dev/official-plugins/tree/main/screen_recorder) in the bar to start buffering.
-Right-click again to save a clip. Left-click to stop. Set the plugin source to **Region** to buffer a rectangle.
-
-On macOS, allow screen recording for AeroSpace if prompted. `Cmd+Shift+R` stays available in Brave.
-On Windows 11, the **Record Region (dotfiles)** Start menu shortcut opens the
-[Snipping Tool recording overlay](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-snipping-tool).
-Use the current Snipping Tool on the host, including when working in WSL. The built-in `Win+Shift+R` also works.
+- On Ubuntu, install `gpu-screen-recorder-cli` or the `com.dec05eba.gpu_screen_recorder` Flatpak.
+- In Noctalia, select **Enable Replay Buffer** under **Settings > Plugins > Screen Recorder**. Right-click the recorder icon to start buffering and again to save a clip. Left-click to stop buffering before recording.
+- Run only one GPU Screen Recorder session at a time.
 
 ### Hyprland (Wayland)
 
