@@ -152,7 +152,7 @@ capsule_opacity = 0.3
 color = "on_surface"
 start = ["tray", "w-engine", "codexbar-meter", "media"]
 center = ["clock", "workspaces"]
-end = ["volume", "bluetooth", "group:net-status", "group:sys-status", "notifications", "clipboard", "session"]
+end = ["recorder", "volume", "bluetooth", "group:net-status", "group:sys-status", "notifications", "clipboard", "session"]
 
 [[bar.main.capsule_group]]
 id = "net-status"
@@ -167,6 +167,9 @@ members = ["cpu", "ram", "gpu", "vram", "temp", "battery"]
 fill = "surface_container"
 padding = 3.0
 opacity = 0.3
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
 
 [widget.clock]
 format = "{:%B %d %H:%M:%S}"
