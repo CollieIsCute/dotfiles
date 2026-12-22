@@ -248,8 +248,16 @@ hl.bind("SHIFT + code:191", function()
   hl.exec_cmd("handy --toggle-transcription")
 end)
 
--- Screenshot
 hl.bind(secondMod .. " + P", hl.dsp.exec_cmd(noctalia .. " screenshot-region"))
+-- Noctalia's toggle also stops replay buffers. Its start and stop commands leave them alone.
+local recordRegion = [[
+  if pgrep -u "$(id -u)" -f '^([^ ]*/)?(gpu-screen-recorder|com[.]dec05eba[.]gpu_screen_recorder)( |$)' >/dev/null; then
+    noctalia msg plugin noctalia/screen_recorder:service all stop
+  else
+    noctalia msg plugin noctalia/screen_recorder:service all start region
+  fi
+]]
+hl.bind(secondMod .. " + SHIFT + P", hl.dsp.exec_cmd(recordRegion))
 
 -- Focus
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))

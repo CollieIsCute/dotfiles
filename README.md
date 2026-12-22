@@ -79,6 +79,20 @@ Hold Command and drag an icon to move it.
 
 `$SUPER` = Windows / Cmd key. `$ALT` = Option / Meta. `$CTRL` = Control.
 
+### Record a region
+
+Press `Alt+Shift+P` on Linux or Windows, or `Option+Shift+P` on macOS. Press `Esc` to cancel the selection.
+
+| Platform | Start | Stop | Default folder |
+|---|---|---|---|
+| Hyprland | Drag to select, then release. | Press `Alt+Shift+P` again. | `~/Videos/Recordings` |
+| macOS | Choose **Record Selected Portion**, then click **Record**. | `Cmd+Control+Esc` | Desktop |
+| Windows 11 | Select an area, then click **Start**. | Click **Stop** in Snipping Tool. | Videos > Screen Recordings |
+
+- On Ubuntu, install `gpu-screen-recorder-cli` or the `com.dec05eba.gpu_screen_recorder` Flatpak.
+- In Noctalia, select **Enable Replay Buffer** under **Settings > Plugins > Screen Recorder**. Right-click the recorder icon to start buffering and again to save a clip. Left-click to stop buffering before recording.
+- Run only one GPU Screen Recorder session at a time.
+
 ### Hyprland (Wayland)
 
 | Bind | Action |
