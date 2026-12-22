@@ -76,6 +76,7 @@ packages:
       - pipewire-pulse
       - qpwgraph
       - qt6ct
+      - slurp
       - steam
       - telegram-desktop
       - ttf-input
@@ -141,6 +142,7 @@ packages:
       - pavucontrol
       - pipewire-pulse
       - qpwgraph
+      - slurp
       - wireplumber
       - wl-clipboard
       - wtype

@@ -8,9 +8,7 @@
 #   Cmd + Option + S        → toggle the magic workspace
 #   Cmd + 1-9               → switch workspace
 #   Cmd + Shift + 1-9       → move window to workspace
-#
-# NOTE: Option keybindings are limited to these workspace operations because
-# macOS can intercept Option key events before AeroSpace receives them.
+#   Option + Shift + P      → record a selected area
 
 config-version = 2
 
@@ -106,6 +104,8 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
     # ── Fullscreen ─────────────────────────────────
     cmd-enter = 'fullscreen'
+
+    alt-shift-p = 'exec-and-forget /usr/sbin/screencapture -iU -J video -p'
 
     # ── Float toggle ───────────────────────────────
     cmd-shift-space = 'layout floating tiling'
