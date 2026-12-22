@@ -66,7 +66,6 @@ packages:
       - mission-center
       - mattermost-desktop
       - nautilus
-      - neovide-bin
       - network-manager-applet
       - noctalia
       - noctalia-greeter
@@ -170,7 +169,6 @@ packages:
         - localsend
         - mattermost
         - moonlight
-        - neovide
         - qmk-toolbox
         - signal
         - telegram
