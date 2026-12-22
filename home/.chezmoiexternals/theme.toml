@@ -1,15 +1,17 @@
 {{ if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "windows") -}}
 [".config/matugen/templates/matugen-themes"]
 type = "archive"
-url = "https://github.com/InioX/matugen-themes/archive/6722a8df27e179ae14ce52b8d76b6396512cd707.tar.gz"
 exact = true
 stripComponents = 2
 {{ if eq .chezmoi.os "darwin" -}}
+url = "https://github.com/CollieIsCute/matugen-themes/archive/7246149911d23afa3613faec18f68192a02e2dae.tar.gz"
+checksum.sha256 = "b8ec76b29822c4fae51dcc2e2d32871ffe18298cdfc32b5b72d24f4694bf6c19"
 include = ["*/templates/btop.theme", "*/templates/ghostty", "*/templates/kitty-colors.conf", "*/templates/midnight-discord.css"]
 {{ else -}}
+url = "https://github.com/InioX/matugen-themes/archive/6722a8df27e179ae14ce52b8d76b6396512cd707.tar.gz"
+checksum.sha256 = "65284a68c482fa5226cb937bb7e9fc094e14eb66f2688fc8a646503300a464e3"
 include = ["*/templates/alacritty.toml", "*/templates/btop.theme", "*/templates/midnight-discord.css"]
 {{ end -}}
-checksum.sha256 = "65284a68c482fa5226cb937bb7e9fc094e14eb66f2688fc8a646503300a464e3"
 
 {{ if eq .chezmoi.os "darwin" -}}
 [".config/matugen/templates/tmux/tmux.conf"]
