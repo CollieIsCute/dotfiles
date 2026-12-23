@@ -25,6 +25,11 @@ url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/main/t
 refreshPeriod = "24h"
 {{ end -}}
 
+[".config/matugen/templates/codex.tmTheme"]
+type = "file"
+url = "https://raw.githubusercontent.com/CollieIsCute/community-templates/fba1a55828a78f779f9e322a662b13c58882411c/codex/codex.tmTheme"
+checksum.sha256 = "5c2da1e46fb444c85957508fd6e3ba4a2c747a87b80a0717fb572d79e19e7478"
+
 [".config/matugen/templates/neovim.lua"]
 type = "file"
 url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/54eb937240fad66b8aa62a9155316ba9bf2b6874/neovim/matugen-template.lua"
