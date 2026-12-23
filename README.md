@@ -47,6 +47,9 @@ Change the wallpaper and colors on Linux / macOS, or generate colors on Windows:
 chezmoi theme IMAGE
 ```
 
+In Codex, run `/theme` and select `noctalia` once.
+Start a new Codex session after changing the wallpaper.
+
 ## Menu bar (macOS)
 
 AeroSpace displays workspaces in the menu bar with `i3Ordered`.
