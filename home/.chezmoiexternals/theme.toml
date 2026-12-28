@@ -27,7 +27,7 @@ refreshPeriod = "24h"
 
 [".config/matugen/templates/codex.tmTheme"]
 type = "file"
-url = "https://raw.githubusercontent.com/CollieIsCute/community-templates/fba1a55828a78f779f9e322a662b13c58882411c/codex/codex.tmTheme"
+url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/6aafce4c606a59031050b4efdef5c93047f9d8dc/codex/codex.tmTheme"
 checksum.sha256 = "5c2da1e46fb444c85957508fd6e3ba4a2c747a87b80a0717fb572d79e19e7478"
 
 [".config/matugen/templates/neovim.lua"]
