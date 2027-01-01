@@ -12,7 +12,6 @@
   "enabledPlugins" .ai.claude.plugins
   "extraKnownMarketplaces" .ai.claude.marketplaces
   "attribution" false
-  "theme" "auto"
   "verbose" true
   "skipAutoPermissionPrompt" true
 -}}
