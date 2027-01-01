@@ -12,6 +12,7 @@
   "enabledPlugins" .ai.claude.plugins
   "extraKnownMarketplaces" .ai.claude.marketplaces
   "attribution" false
+  "theme" "custom:noctalia"
   "verbose" true
   "skipAutoPermissionPrompt" true
 -}}
