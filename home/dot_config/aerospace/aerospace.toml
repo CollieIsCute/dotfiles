@@ -7,8 +7,8 @@ start-at-login = true
 auto-reload-config = true
 
 after-startup-command = [
-    'exec-and-forget open -gja CodexBar',
-    'exec-and-forget open -gja Stats',
+  'exec-and-forget open -gja CodexBar',
+  'exec-and-forget open -gja Stats',
 ]
 
 # Neutralize macOS "Hide Application" (Cmd+H) since we use Cmd+H for focus
@@ -26,98 +26,140 @@ default-root-container-orientation = 'auto'
 focus-follows-mouse.enabled = true
 
 [key-mapping]
-    preset = 'qwerty'
+preset = 'qwerty'
 
 # 0 gaps
 [gaps]
-    inner.horizontal = 0
-    inner.vertical =   0
-    outer.left =       0
-    outer.bottom =     0
-    outer.top =        0
-    outer.right =      0
+inner.horizontal = 0
+inner.vertical = 0
+outer.left = 0
+outer.bottom = 0
+outer.top = 0
+outer.right = 0
 
 # ────────────────────────────────────────
 # Main keybindings
 # ────────────────────────────────────────
 [mode.main.binding]
 
-    # ── Focus (Cmd + H/J/K/L) ─────────────────────
-    cmd-h = 'focus --boundaries all-monitors-outer-frame left && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-j = 'focus --boundaries all-monitors-outer-frame down && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-k = 'focus --boundaries all-monitors-outer-frame up && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-l = 'focus --boundaries all-monitors-outer-frame right && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+# ── Focus (Cmd + H/J/K/L) ─────────────────────
+cmd-h = 'focus --boundaries all-monitors-outer-frame left && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-j = 'focus --boundaries all-monitors-outer-frame down && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-k = 'focus --boundaries all-monitors-outer-frame up && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-l = 'focus --boundaries all-monitors-outer-frame right && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
 
-    # ── Move window across monitors (Cmd + Shift + H/J/K/L) ──
-    # Read the new window position after AeroSpace applies the layout.
-    cmd-shift-h = ['move-node-to-monitor --focus-follows-window left', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-j = ['move-node-to-monitor --focus-follows-window down', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-k = ['move-node-to-monitor --focus-follows-window up', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-l = ['move-node-to-monitor --focus-follows-window right', 'exec-and-forget aerospace move-mouse window-lazy-center']
+# ── Move window across monitors (Cmd + Shift + H/J/K/L) ──
+# Read the new window position after AeroSpace applies the layout.
+cmd-shift-h = [
+  'move-node-to-monitor --focus-follows-window left',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-j = [
+  'move-node-to-monitor --focus-follows-window down',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-k = [
+  'move-node-to-monitor --focus-follows-window up',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-l = [
+  'move-node-to-monitor --focus-follows-window right',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
 
-    # ── Swap workspace windows across monitors (Cmd + Option + H/J/K/L) ──
-    cmd-alt-h = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" left'
-    cmd-alt-j = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" down'
-    cmd-alt-k = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" up'
-    cmd-alt-l = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" right'
+# ── Swap workspace windows across monitors (Cmd + Option + H/J/K/L) ──
+cmd-alt-h = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" left'
+cmd-alt-j = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" down'
+cmd-alt-k = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" up'
+cmd-alt-l = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" right'
 
-    # ── Dedicated scratchpad workspace ─────────────────
-    cmd-alt-s = 'summon-workspace --fail-if-noop magic || workspace-back-and-forth'
-    cmd-alt-shift-s = 'move-node-to-workspace magic'
+# ── Dedicated scratchpad workspace ─────────────────
+cmd-alt-s = 'summon-workspace --fail-if-noop magic || workspace-back-and-forth'
+cmd-alt-shift-s = 'move-node-to-workspace magic'
 
-    # ── Layout ─────────────────────────────────────
-    cmd-slash = 'layout tiles horizontal vertical'
-    cmd-comma = 'layout accordion horizontal vertical'
+# ── Layout ─────────────────────────────────────
+cmd-slash = 'layout tiles horizontal vertical'
+cmd-comma = 'layout accordion horizontal vertical'
 
-    # ── Resize ─────────────────────────────────────
-    cmd-minus = 'resize smart -50'
-    cmd-equal = 'resize smart +50'
+# ── Resize ─────────────────────────────────────
+cmd-minus = 'resize smart -50'
+cmd-equal = 'resize smart +50'
 
-    # ── Workspaces (Cmd + 1-9,0) ───────────────────
-    cmd-1 = 'workspace 1 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-2 = 'workspace 2 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-3 = 'workspace 3 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-4 = 'workspace 4 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-5 = 'workspace 5 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-6 = 'workspace 6 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-7 = 'workspace 7 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-8 = 'workspace 8 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-9 = 'workspace 9 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
-    cmd-0 = 'workspace 10 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+# ── Workspaces (Cmd + 1-9,0) ───────────────────
+cmd-1 = 'workspace 1 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-2 = 'workspace 2 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-3 = 'workspace 3 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-4 = 'workspace 4 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-5 = 'workspace 5 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-6 = 'workspace 6 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-7 = 'workspace 7 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-8 = 'workspace 8 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-9 = 'workspace 9 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+cmd-0 = 'workspace 10 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
 
-    # ── Move to workspace (Cmd + Shift + 1-9,0) ───
-    cmd-shift-1 = ['move-node-to-workspace --focus-follows-window 1', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-2 = ['move-node-to-workspace --focus-follows-window 2', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-3 = ['move-node-to-workspace --focus-follows-window 3', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-4 = ['move-node-to-workspace --focus-follows-window 4', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-5 = ['move-node-to-workspace --focus-follows-window 5', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-6 = ['move-node-to-workspace --focus-follows-window 6', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-7 = ['move-node-to-workspace --focus-follows-window 7', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-8 = ['move-node-to-workspace --focus-follows-window 8', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-9 = ['move-node-to-workspace --focus-follows-window 9', 'exec-and-forget aerospace move-mouse window-lazy-center']
-    cmd-shift-0 = ['move-node-to-workspace --focus-follows-window 10', 'exec-and-forget aerospace move-mouse window-lazy-center']
+# ── Move to workspace (Cmd + Shift + 1-9,0) ───
+cmd-shift-1 = [
+  'move-node-to-workspace --focus-follows-window 1',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-2 = [
+  'move-node-to-workspace --focus-follows-window 2',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-3 = [
+  'move-node-to-workspace --focus-follows-window 3',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-4 = [
+  'move-node-to-workspace --focus-follows-window 4',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-5 = [
+  'move-node-to-workspace --focus-follows-window 5',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-6 = [
+  'move-node-to-workspace --focus-follows-window 6',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-7 = [
+  'move-node-to-workspace --focus-follows-window 7',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-8 = [
+  'move-node-to-workspace --focus-follows-window 8',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-9 = [
+  'move-node-to-workspace --focus-follows-window 9',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
+cmd-shift-0 = [
+  'move-node-to-workspace --focus-follows-window 10',
+  'exec-and-forget aerospace move-mouse window-lazy-center',
+]
 
-    # ── Fullscreen ─────────────────────────────────
-    cmd-enter = 'fullscreen'
+# ── Fullscreen ─────────────────────────────────
+cmd-enter = 'fullscreen'
 
-    alt-shift-p = 'exec-and-forget /usr/sbin/screencapture -iU -J video -p'
+alt-shift-p = 'exec-and-forget /usr/sbin/screencapture -iU -J video -p'
 
-    # ── Float toggle ───────────────────────────────
-    cmd-shift-space = 'layout floating tiling'
+# ── Float toggle ───────────────────────────────
+cmd-shift-space = 'layout floating tiling'
 
-    # ── Service mode ───────────────────────────────
-    cmd-shift-semicolon = 'mode service'
+# ── Service mode ───────────────────────────────
+cmd-shift-semicolon = 'mode service'
 
 # ────────────────────────────────────────
 # Service mode (for less common operations)
 # ────────────────────────────────────────
 [mode.service.binding]
-    esc = ['reload-config', 'mode main']
-    r = ['flatten-workspace-tree', 'mode main']
-    f = ['layout floating tiling', 'mode main']
-    backspace = ['close-all-windows-but-current', 'mode main']
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
 
-    cmd-shift-h = ['join-with left', 'mode main']
-    cmd-shift-j = ['join-with down', 'mode main']
-    cmd-shift-k = ['join-with up', 'mode main']
-    cmd-shift-l = ['join-with right', 'mode main']
+cmd-shift-h = ['join-with left', 'mode main']
+cmd-shift-j = ['join-with down', 'mode main']
+cmd-shift-k = ['join-with up', 'mode main']
+cmd-shift-l = ['join-with right', 'mode main']

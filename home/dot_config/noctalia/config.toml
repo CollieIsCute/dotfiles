@@ -52,8 +52,35 @@ wallpaper_scheme = "faithful"
 [theme.templates]
 enable_builtin_templates = true
 enable_community_templates = true
-builtin_ids = ["alacritty", "btop", "ghostty", "gtk3", "gtk4", "hyprland", "kitty", "qt", "wezterm"]
-community_ids = ["claude-code", "codex", "brave", "brave-origin", "discord", "telegram", "neovim", "steam", "fastfetch", "zellij", "fcitx5", "bat", "fzf", "herdr", "lazygit", "tmux"]
+builtin_ids = [
+  "alacritty",
+  "btop",
+  "ghostty",
+  "gtk3",
+  "gtk4",
+  "hyprland",
+  "kitty",
+  "qt",
+  "wezterm",
+]
+community_ids = [
+  "claude-code",
+  "codex",
+  "brave",
+  "brave-origin",
+  "discord",
+  "telegram",
+  "neovim",
+  "steam",
+  "fastfetch",
+  "zellij",
+  "fcitx5",
+  "bat",
+  "fzf",
+  "herdr",
+  "lazygit",
+  "tmux",
+]
 
 [notification]
 enable_daemon = true
@@ -125,7 +152,12 @@ up = ["up"]
 down = ["down"]
 
 [plugins]
-enabled = ["noctalia/screen_recorder", "noctalia/timer", "salemsayed/codexbar-meter", "tadomika_ari/w-engine"]
+enabled = [
+  "noctalia/screen_recorder",
+  "noctalia/timer",
+  "salemsayed/codexbar-meter",
+  "tadomika_ari/w-engine",
+]
 auto_update = "all"
 
 [bar]
@@ -152,7 +184,16 @@ capsule_opacity = 0.3
 color = "on_surface"
 start = ["tray", "w-engine", "codexbar-meter", "media"]
 center = ["clock", "workspaces"]
-end = ["recorder", "volume", "bluetooth", "group:net-status", "group:sys-status", "notifications", "clipboard", "session"]
+end = [
+  "recorder",
+  "volume",
+  "bluetooth",
+  "group:net-status",
+  "group:sys-status",
+  "notifications",
+  "clipboard",
+  "session",
+]
 
 [[bar.main.capsule_group]]
 id = "net-status"
