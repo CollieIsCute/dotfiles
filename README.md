@@ -128,9 +128,16 @@ Press `Alt+Shift+P` on Linux or Windows, or `Option+Shift+P` on macOS. Press `Es
 
 ### AeroSpace (macOS)
 
+AeroSpace focuses the window under the pointer when you move the mouse.
+Keyboard shortcuts leave the pointer in place.
+
 | Bind | Action |
 |---|---|
 | hold `Shift+F13` | Handy push-to-talk dictation |
+| `Cmd+H/J/K/L` | focus left/down/up/right across monitors |
+| `Cmd+1..9,0` | switch to workspace 1..10 |
+| `Cmd+Shift+1..9,0` | move the window and focus to workspace 1..10 |
+| `Cmd+Shift+H/L` | move the window and focus to the previous/next monitor, wrapping at either end |
 | `Cmd+Option+H/J/K/L` | swap workspace windows left/down/up/right, keeping workspace numbers fixed |
 | `Cmd+Option+S` | toggle the dedicated `magic` workspace |
 | `Cmd+Option+Shift+S` | move window to the `magic` workspace |

@@ -12,13 +12,14 @@ mkdir "$lock_dir" 2>/dev/null || exit 0
 trap 'rmdir "$lock_dir" 2>/dev/null || true' EXIT
 trap exit HUP INT TERM
 
+numbered_workspace='^([1-9]|10)$'
 IFS=$'\t' read -r source_workspace source_layout < <(aerospace list-workspaces --focused --format '%{workspace}%{tab}%{workspace-root-container-layout}')
-[[ "$source_workspace" =~ ^[1-9]$ ]] || exit 0
+[[ "$source_workspace" =~ $numbered_workspace ]] || exit 0
 
 # Let AeroSpace resolve the target from the real monitor geometry.
 aerospace focus-monitor "$direction" || exit 0
 IFS=$'\t' read -r target_workspace target_layout < <(aerospace list-workspaces --focused --format '%{workspace}%{tab}%{workspace-root-container-layout}')
-[[ "$target_workspace" =~ ^[1-9]$ ]] || {
+[[ "$target_workspace" =~ $numbered_workspace ]] || {
   aerospace workspace "$source_workspace"
   exit 0
 }
