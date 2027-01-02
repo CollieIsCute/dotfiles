@@ -59,6 +59,7 @@ cask "moonlight"
 cask "nikitabobko/tap/aerospace", trusted: true
 cask "qmk-toolbox"
 cask "signal"
+cask "stablyai/orca/orca", trusted: true
 cask "stats"
 cask "telegram"
 cask "vesktop"
