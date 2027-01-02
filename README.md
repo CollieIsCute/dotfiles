@@ -52,13 +52,6 @@ Start a new Codex session after changing the wallpaper.
 
 ## Menu bar (macOS)
 
-AeroSpace uses `i3Ordered` in the menu bar. Each monitor shows one workspace, even when it is empty.
-New numbered workspaces open on the main monitor. To see the current assignments, run
-
-```sh
-aerospace list-workspaces --monitor all --visible --format '%{monitor-name} %{workspace}'
-```
-
 Choose which apps to show in **System Settings > Menu Bar**.
 Hold Command and drag an icon to move it.
 
@@ -95,7 +88,7 @@ On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the
 | `Super+H/J/K/L` | focus left/down/up/right across monitors |
 | `Super+1–9,0` | switch to workspace 1–10 (`0` selects 10) |
 | `Super+Shift+1–9,0` | move the window and focus to workspace 1–10 |
-| `Super+Alt+H/J/K/L` | swap all windows with the adjacent monitor, keeping workspace numbers fixed |
+| `Super+Alt+H/J/K/L` | swap all windows with the adjacent monitor (left/down/up/right) |
 | `Super+Enter` | toggle fullscreen |
 | hold `Shift+F13` | dictate with Handy |
 | `Alt+P` | copy a screenshot of the selected region to the clipboard |
@@ -108,9 +101,7 @@ On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the
 | Toggle the `magic` scratchpad | `Cmd+Option+S` | `Super+S` |
 | Move the window to `magic` | `Cmd+Option+Shift+S` | `Super+Shift+S` |
 
-On macOS, hover over a window to focus it. `Cmd+H/J/K/L` crosses monitors at the edge.
-Add `Shift` to move the window directly to the adjacent monitor. If there is none in that direction, the window stays put.
-The pointer follows focus across windows and workspaces. On an empty workspace, it moves to that monitor.
+On macOS, hover over a window to focus it. The pointer follows focus across windows and workspaces.
 
 ### Linux only
 
