@@ -80,60 +80,61 @@ Hold Command and drag an icon to move it.
 
 ## Keymappings
 
-`$SUPER` = Windows / Cmd key. `$ALT` = Option / Meta. `$CTRL` = Control.
+### Desktop
+
+On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the Windows key.
+
+| Bind | Action |
+|---|---|
+| `Super+H/J/K/L` | focus left/down/up/right across monitors |
+| `Super+1–9,0` | switch to workspace 1–10 (`0` selects 10) |
+| `Super+Shift+1–9,0` | move the window and focus to workspace 1–10 |
+| `Super+Shift+H/L` | move the window and focus to the previous/next monitor |
+| `Super+Alt+H/J/K/L` | swap all windows with the adjacent monitor, keeping workspace numbers fixed |
+| `Super+Enter` | toggle fullscreen |
+| hold `Shift+F13` | dictate with Handy |
+| `Alt+P` | copy a screenshot of the selected region to the clipboard |
+| `Alt+Shift+P` | [record a region](#record-a-region) (also on Windows) |
+
+| Action | macOS | Linux |
+|---|---|---|
+| Toggle floating | `Cmd+Shift+Space` | `Super+V` |
+| Toggle the `magic` scratchpad | `Cmd+Option+S` | `Super+S` |
+| Move the window to `magic` | `Cmd+Option+Shift+S` | `Super+Shift+S` |
+
+On macOS, focus follows the pointer. Shortcuts leave the pointer in place.
+`Cmd+Shift+H/L` wraps between the first and last monitors.
+
+### Linux only
+
+| Bind | Action |
+|---|---|
+| `Super+T` / `Super+E` | open Kitty / Nautilus |
+| `Super+C` | close window |
+| `Super+M` | end the desktop session |
+| `Super+P` | pseudotile |
+| `Super+Space` / `Super+N` | toggle the Noctalia launcher / notifications |
+| `Alt+L` | lock the screen |
+| `Alt+J` | toggle split |
+| `Ctrl+Enter` | maximize |
+| `Super+scroll` | cycle workspaces |
+| `Super+LMB/RMB drag` | move/resize a floating window |
+| `XF86Audio*` | volume / mute / mic mute / playback |
+| `XF86MonBrightness*` | screen brightness |
 
 ### Record a region
 
-Press `Alt+Shift+P` on Linux or Windows, or `Option+Shift+P` on macOS. Press `Esc` to cancel the selection.
+Press `Esc` to cancel the selection.
 
 | Platform | Start | Stop | Default folder |
 |---|---|---|---|
-| Hyprland | Drag to select, then release. | Press `Alt+Shift+P` again. | `~/Videos/Recordings` |
+| Linux | Drag to select, then release. | Repeat the shortcut. | `~/Videos/Recordings` |
 | macOS | Choose **Record Selected Portion**, then click **Record**. | `Cmd+Control+Esc` | Desktop |
 | Windows 11 | Select an area, then click **Start**. | Click **Stop** in Snipping Tool. | Videos > Screen Recordings |
 
 - On Ubuntu, install `gpu-screen-recorder-cli` or the `com.dec05eba.gpu_screen_recorder` Flatpak.
 - In Noctalia, select **Enable Replay Buffer** under **Settings > Plugins > Screen Recorder**. Right-click the recorder icon to start buffering and again to save a clip. Left-click to stop buffering before recording.
 - Run only one GPU Screen Recorder session at a time.
-
-### Hyprland (Wayland)
-
-| Bind | Action |
-|---|---|
-| `SUPER+T` | open Kitty |
-| `SUPER+E` | open Nautilus |
-| `SUPER+C` | close window |
-| `SUPER+M` | exit Hyprland |
-| `SUPER+V` | toggle floating |
-| hold `SHIFT+F13` | Handy push-to-talk dictation |
-| `SUPER+P` | pseudotile |
-| `SUPER+RETURN` | true fullscreen |
-| `SUPER+N` | toggle Noctalia notifications |
-| `SUPER+S` | toggle scratchpad workspace |
-| `SUPER+SHIFT+S` | move window to scratchpad |
-| `SUPER+SPACE` | Noctalia launcher |
-| `ALT+L` | Noctalia lock screen |
-| `ALT+J` | toggle split |
-| `ALT+P` | Noctalia region screenshot → clipboard |
-| `CTRL+RETURN` | maximize |
-| `SUPER+H/J/K/L` | focus left/down/up/right |
-| `SUPER+1..9,0` | switch workspace 1..10 |
-| `SUPER+SHIFT+1..9,0` | move window to workspace |
-| `SUPER+SHIFT+H/L` | move window to prev/next monitor |
-| `SUPER+ALT+H/J/K/L` | swap workspace contents left/down/up/right, keeping workspace numbers fixed |
-| `SUPER+scroll` | cycle workspaces |
-| `SUPER+LMB/RMB drag` | move/resize floating window |
-| `XF86Audio*` | volume / mute / mic mute |
-| `XF86MonBrightness*` | screen brightness |
-
-### AeroSpace (macOS)
-
-| Bind | Action |
-|---|---|
-| hold `Shift+F13` | Handy push-to-talk dictation |
-| `Cmd+Option+H/J/K/L` | swap workspace windows left/down/up/right, keeping workspace numbers fixed |
-| `Cmd+Option+S` | toggle the dedicated `magic` workspace |
-| `Cmd+Option+Shift+S` | move window to the `magic` workspace |
 
 ### Tmux (prefix = `C-z`)
 
@@ -149,7 +150,9 @@ Press `Alt+Shift+P` on Linux or Windows, or `Option+Shift+P` on macOS. Press `Es
 | `prefix I` | install plugins (TPM) |
 | `prefix U` | update plugins (TPM) |
 
-### Kitty (macOS)
+### Kitty
+
+`Ctrl` shortcuts work on both platforms. `Cmd` shortcuts are for macOS.
 
 | Bind | Action |
 |---|---|
@@ -164,7 +167,7 @@ Press `Alt+Shift+P` on Linux or Windows, or `Option+Shift+P` on macOS. Press `Es
 | `Cmd+Shift+N/U` | scroll page down / up |
 | `Cmd+Shift+Home/End` | scroll to top / bottom |
 | `Cmd+C / Cmd+V` | copy / paste |
-| `Cmd+Shift+F5` | reload config |
+| `Ctrl+Shift+F5` or `Cmd+Shift+F5` | reload config |
 | `Cmd+Shift+F6` | debug config |
 | `Ctrl+± / Ctrl+0` | font size + / − / reset |
 

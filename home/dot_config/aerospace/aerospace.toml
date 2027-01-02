@@ -1,14 +1,5 @@
 # AeroSpace - i3-like tiling window manager for macOS
 # https://nikitabobko.github.io/AeroSpace/guide
-#
-# Keybinding philosophy:
-#   Cmd + H/J/K/L           → focus left/down/up/right
-#   Cmd + Shift + H/L       → move window to prev/next workspace
-#   Cmd + Option + H/J/K/L  → swap workspace windows, keeping numbers fixed
-#   Cmd + Option + S        → toggle the magic workspace
-#   Cmd + 1-9               → switch workspace
-#   Cmd + Shift + 1-9       → move window to workspace
-#   Option + Shift + P      → record a selected area
 
 config-version = 2
 
@@ -32,8 +23,7 @@ accordion-padding = 30
 default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 
-# Mouse follows focus when switching monitors
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+focus-follows-mouse.enabled = true
 
 [key-mapping]
     preset = 'qwerty'
@@ -53,14 +43,14 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 [mode.main.binding]
 
     # ── Focus (Cmd + H/J/K/L) ─────────────────────
-    cmd-h = 'focus left'
-    cmd-j = 'focus down'
-    cmd-k = 'focus up'
-    cmd-l = 'focus right'
+    cmd-h = 'focus --boundaries all-monitors-outer-frame left'
+    cmd-j = 'focus --boundaries all-monitors-outer-frame down'
+    cmd-k = 'focus --boundaries all-monitors-outer-frame up'
+    cmd-l = 'focus --boundaries all-monitors-outer-frame right'
 
-    # ── Move window to adjacent workspace (Cmd + Shift + H/L) ──
-    cmd-shift-h = 'move-node-to-workspace prev'
-    cmd-shift-l = 'move-node-to-workspace next'
+    # ── Move window across monitors (Cmd + Shift + H/L) ──
+    cmd-shift-h = 'move-node-to-monitor --wrap-around --focus-follows-window prev'
+    cmd-shift-l = 'move-node-to-monitor --wrap-around --focus-follows-window next'
 
     # ── Swap workspace windows across monitors (Cmd + Option + H/J/K/L) ──
     cmd-alt-h = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" left'
@@ -80,7 +70,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     cmd-minus = 'resize smart -50'
     cmd-equal = 'resize smart +50'
 
-    # ── Workspaces (Cmd + 1-9) ─────────────────────
+    # ── Workspaces (Cmd + 1-9,0) ───────────────────
     cmd-1 = 'workspace 1'
     cmd-2 = 'workspace 2'
     cmd-3 = 'workspace 3'
@@ -90,17 +80,19 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     cmd-7 = 'workspace 7'
     cmd-8 = 'workspace 8'
     cmd-9 = 'workspace 9'
+    cmd-0 = 'workspace 10'
 
-    # ── Move to workspace (Cmd + Shift + 1-9) ─────
-    cmd-shift-1 = 'move-node-to-workspace 1'
-    cmd-shift-2 = 'move-node-to-workspace 2'
-    cmd-shift-3 = 'move-node-to-workspace 3'
-    cmd-shift-4 = 'move-node-to-workspace 4'
-    cmd-shift-5 = 'move-node-to-workspace 5'
-    cmd-shift-6 = 'move-node-to-workspace 6'
-    cmd-shift-7 = 'move-node-to-workspace 7'
-    cmd-shift-8 = 'move-node-to-workspace 8'
-    cmd-shift-9 = 'move-node-to-workspace 9'
+    # ── Move to workspace (Cmd + Shift + 1-9,0) ───
+    cmd-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+    cmd-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+    cmd-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+    cmd-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+    cmd-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+    cmd-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+    cmd-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+    cmd-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+    cmd-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
+    cmd-shift-0 = 'move-node-to-workspace --focus-follows-window 10'
 
     # ── Fullscreen ─────────────────────────────────
     cmd-enter = 'fullscreen'
