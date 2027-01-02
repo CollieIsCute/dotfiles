@@ -68,7 +68,6 @@ try {
     # Keep a terminal for interactive passwords; detach only for unattended input.
     [string[]]$linuxCommand = if ($env:CHEZMOI_WSL_PASSWORD) { @('setsid', '--wait', 'bash') } else { @('bash') }
     Invoke-WSL --cd '~' --exec @linuxCommand "$repo/scripts/bootstrap-wsl.sh" $repo $claudeTheme
-}
-finally {
+} finally {
     $env:WSLENV = $savedWSLEnv
 }
