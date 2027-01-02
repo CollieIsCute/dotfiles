@@ -101,7 +101,7 @@ On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the
 | Toggle the `magic` scratchpad | `Cmd+Option+S` | `Super+S` |
 | Move the window to `magic` | `Cmd+Option+Shift+S` | `Super+Shift+S` |
 
-On macOS, hover over a window to focus it. The pointer follows focus across windows and workspaces.
+On macOS, hover over a window to focus it. The pointer follows when you switch windows or workspaces with these shortcuts.
 
 ### Linux only
 

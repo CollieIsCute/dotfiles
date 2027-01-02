@@ -25,17 +25,6 @@ default-root-container-orientation = 'auto'
 
 focus-follows-mouse.enabled = true
 
-# Ignore the callback's target if another keypress has already changed focus.
-on-focus-changed = [
-    '''exec-and-forget
-        unset AEROSPACE_WINDOW_ID AEROSPACE_WORKSPACE
-        cli=/opt/homebrew/bin/aerospace
-        [[ -x "$cli" ]] || cli=/usr/local/bin/aerospace
-        snapshot=$("$cli" eval 'echo -- %{window-id-native} && list-windows --workspace focused --format "%{window-id-native} %{window-layout}" || move-mouse monitor-lazy-center') || exit
-        [[ -z "$snapshot" ]] || exec /usr/bin/osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js" "$snapshot"
-    ''',
-]
-
 [key-mapping]
     preset = 'qwerty'
 
@@ -54,16 +43,17 @@ on-focus-changed = [
 [mode.main.binding]
 
     # ── Focus (Cmd + H/J/K/L) ─────────────────────
-    cmd-h = 'focus --boundaries all-monitors-outer-frame left'
-    cmd-j = 'focus --boundaries all-monitors-outer-frame down'
-    cmd-k = 'focus --boundaries all-monitors-outer-frame up'
-    cmd-l = 'focus --boundaries all-monitors-outer-frame right'
+    cmd-h = 'focus --boundaries all-monitors-outer-frame left && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-j = 'focus --boundaries all-monitors-outer-frame down && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-k = 'focus --boundaries all-monitors-outer-frame up && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-l = 'focus --boundaries all-monitors-outer-frame right && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
 
     # ── Move window across monitors (Cmd + Shift + H/J/K/L) ──
-    cmd-shift-h = 'move-node-to-monitor --focus-follows-window left'
-    cmd-shift-j = 'move-node-to-monitor --focus-follows-window down'
-    cmd-shift-k = 'move-node-to-monitor --focus-follows-window up'
-    cmd-shift-l = 'move-node-to-monitor --focus-follows-window right'
+    # Read the new window position after AeroSpace applies the layout.
+    cmd-shift-h = ['move-node-to-monitor --focus-follows-window left', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-j = ['move-node-to-monitor --focus-follows-window down', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-k = ['move-node-to-monitor --focus-follows-window up', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-l = ['move-node-to-monitor --focus-follows-window right', 'exec-and-forget aerospace move-mouse window-lazy-center']
 
     # ── Swap workspace windows across monitors (Cmd + Option + H/J/K/L) ──
     cmd-alt-h = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" left'
@@ -84,28 +74,28 @@ on-focus-changed = [
     cmd-equal = 'resize smart +50'
 
     # ── Workspaces (Cmd + 1-9,0) ───────────────────
-    cmd-1 = 'workspace 1'
-    cmd-2 = 'workspace 2'
-    cmd-3 = 'workspace 3'
-    cmd-4 = 'workspace 4'
-    cmd-5 = 'workspace 5'
-    cmd-6 = 'workspace 6'
-    cmd-7 = 'workspace 7'
-    cmd-8 = 'workspace 8'
-    cmd-9 = 'workspace 9'
-    cmd-0 = 'workspace 10'
+    cmd-1 = 'workspace 1 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-2 = 'workspace 2 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-3 = 'workspace 3 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-4 = 'workspace 4 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-5 = 'workspace 5 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-6 = 'workspace 6 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-7 = 'workspace 7 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-8 = 'workspace 8 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-9 = 'workspace 9 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-0 = 'workspace 10 && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
 
     # ── Move to workspace (Cmd + Shift + 1-9,0) ───
-    cmd-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
-    cmd-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
-    cmd-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
-    cmd-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
-    cmd-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
-    cmd-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
-    cmd-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
-    cmd-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
-    cmd-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
-    cmd-shift-0 = 'move-node-to-workspace --focus-follows-window 10'
+    cmd-shift-1 = ['move-node-to-workspace --focus-follows-window 1', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-2 = ['move-node-to-workspace --focus-follows-window 2', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-3 = ['move-node-to-workspace --focus-follows-window 3', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-4 = ['move-node-to-workspace --focus-follows-window 4', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-5 = ['move-node-to-workspace --focus-follows-window 5', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-6 = ['move-node-to-workspace --focus-follows-window 6', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-7 = ['move-node-to-workspace --focus-follows-window 7', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-8 = ['move-node-to-workspace --focus-follows-window 8', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-9 = ['move-node-to-workspace --focus-follows-window 9', 'exec-and-forget aerospace move-mouse window-lazy-center']
+    cmd-shift-0 = ['move-node-to-workspace --focus-follows-window 10', 'exec-and-forget aerospace move-mouse window-lazy-center']
 
     # ── Fullscreen ─────────────────────────────────
     cmd-enter = 'fullscreen'
