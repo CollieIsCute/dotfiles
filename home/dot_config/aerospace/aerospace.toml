@@ -42,15 +42,15 @@ focus-follows-mouse.enabled = true
 # ────────────────────────────────────────
 [mode.main.binding]
 
-    # ── Focus (Cmd + H/J/K/L) ─────────────────────
-    cmd-h = 'focus --boundaries all-monitors-outer-frame left'
-    cmd-j = 'focus --boundaries all-monitors-outer-frame down'
-    cmd-k = 'focus --boundaries all-monitors-outer-frame up'
-    cmd-l = 'focus --boundaries all-monitors-outer-frame right'
+    cmd-h = 'focus --boundaries all-monitors-outer-frame --boundaries-action fail left && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-j = 'focus --boundaries all-monitors-outer-frame --boundaries-action fail down && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-k = 'focus --boundaries all-monitors-outer-frame --boundaries-action fail up && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
+    cmd-l = 'focus --boundaries all-monitors-outer-frame --boundaries-action fail right && (move-mouse window-lazy-center || move-mouse monitor-lazy-center)'
 
-    # ── Move window across monitors (Cmd + Shift + H/L) ──
-    cmd-shift-h = 'move-node-to-monitor --wrap-around --focus-follows-window prev'
-    cmd-shift-l = 'move-node-to-monitor --wrap-around --focus-follows-window next'
+    cmd-shift-h = 'exec-and-forget "$HOME/.config/aerospace/move-window.sh" left'
+    cmd-shift-j = 'exec-and-forget "$HOME/.config/aerospace/move-window.sh" down'
+    cmd-shift-k = 'exec-and-forget "$HOME/.config/aerospace/move-window.sh" up'
+    cmd-shift-l = 'exec-and-forget "$HOME/.config/aerospace/move-window.sh" right'
 
     # ── Swap workspace windows across monitors (Cmd + Option + H/J/K/L) ──
     cmd-alt-h = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" left'
