@@ -52,7 +52,6 @@ Start a new Codex session after changing the wallpaper.
 
 ## Menu bar (macOS)
 
-AeroSpace displays workspaces in the menu bar with `i3Ordered`.
 Choose which apps to show in **System Settings > Menu Bar**.
 Hold Command and drag an icon to move it.
 
@@ -89,8 +88,7 @@ On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the
 | `Super+H/J/K/L` | focus left/down/up/right across monitors |
 | `Super+1–9,0` | switch to workspace 1–10 (`0` selects 10) |
 | `Super+Shift+1–9,0` | move the window and focus to workspace 1–10 |
-| `Super+Shift+H/L` | move the window and focus to the previous/next monitor |
-| `Super+Alt+H/J/K/L` | swap all windows with the adjacent monitor, keeping workspace numbers fixed |
+| `Super+Alt+H/J/K/L` | swap all windows with the adjacent monitor (left/down/up/right) |
 | `Super+Enter` | toggle fullscreen |
 | hold `Shift+F13` | dictate with Handy |
 | `Alt+P` | copy a screenshot of the selected region to the clipboard |
@@ -98,12 +96,12 @@ On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the
 
 | Action | macOS | Linux |
 |---|---|---|
+| Move the window to another monitor and keep focus | `Cmd+Shift+H/J/K/L` left/down/up/right | `Super+Shift+H/L` previous/next |
 | Toggle floating | `Cmd+Shift+Space` | `Super+V` |
 | Toggle the `magic` scratchpad | `Cmd+Option+S` | `Super+S` |
 | Move the window to `magic` | `Cmd+Option+Shift+S` | `Super+Shift+S` |
 
-On macOS, focus follows the pointer. Shortcuts leave the pointer in place.
-`Cmd+Shift+H/L` wraps between the first and last monitors.
+On macOS, hover over a window to focus it. The pointer follows when you switch windows or workspaces with these shortcuts.
 
 ### Linux only
 
@@ -163,7 +161,7 @@ Press `Esc` to cancel the selection.
 | `Cmd+D` | new window (split) |
 | `Cmd+Shift+D` | close window |
 | `Ctrl+Shift+]/[` | next / previous window |
-| `Cmd+Shift+J/K` | scroll line down / up |
+| `Cmd+Shift+↓/↑` | scroll line down / up |
 | `Cmd+Shift+N/U` | scroll page down / up |
 | `Cmd+Shift+Home/End` | scroll to top / bottom |
 | `Cmd+C / Cmd+V` | copy / paste |

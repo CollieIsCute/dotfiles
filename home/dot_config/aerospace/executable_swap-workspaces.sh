@@ -37,3 +37,4 @@ aerospace layout --workspace "$source_workspace" --root "$target_layout" || true
 aerospace layout --workspace "$target_workspace" --root "$source_layout" || true
 
 aerospace focus --window-id "$target_focused_window" 2>/dev/null || aerospace workspace "$source_workspace"
+aerospace move-mouse window-force-center || aerospace move-mouse monitor-lazy-center
