@@ -15,27 +15,7 @@ after-startup-command = [
 # AeroSpace intercepts Cmd+H before macOS, but if somehow an app hides, this unhides it
 automatically-unhide-macos-hidden-apps = true
 
-# Tree normalization (recommended defaults)
-enable-normalization-flatten-containers = true
-enable-normalization-opposite-orientation-for-nested-containers = true
-
-accordion-padding = 30
-default-root-container-layout = 'tiles'
-default-root-container-orientation = 'auto'
-
 focus-follows-mouse.enabled = true
-
-[key-mapping]
-    preset = 'qwerty'
-
-# 0 gaps
-[gaps]
-    inner.horizontal = 0
-    inner.vertical =   0
-    outer.left =       0
-    outer.bottom =     0
-    outer.top =        0
-    outer.right =      0
 
 # ────────────────────────────────────────
 # Main keybindings
