@@ -64,9 +64,10 @@ try {
     }
 
     $repo = (Invoke-WSL --user root --exec wslpath -a $checkout).Trim()
+    $claudeTheme = (Invoke-WSL --user root --exec wslpath -a "$env:USERPROFILE\.claude\themes\noctalia.json").Trim()
     # Keep a terminal for interactive passwords; detach only for unattended input.
     [string[]]$linuxCommand = if ($env:CHEZMOI_WSL_PASSWORD) { @('setsid', '--wait', 'bash') } else { @('bash') }
-    Invoke-WSL --cd '~' --exec @linuxCommand "$repo/scripts/bootstrap-wsl.sh" $repo
+    Invoke-WSL --cd '~' --exec @linuxCommand "$repo/scripts/bootstrap-wsl.sh" $repo $claudeTheme
 }
 finally {
     $env:WSLENV = $savedWSLEnv

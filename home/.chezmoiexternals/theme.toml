@@ -25,6 +25,11 @@ url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/main/t
 refreshPeriod = "24h"
 {{ end -}}
 
+[".config/matugen/templates/claude-code.json"]
+type = "file"
+url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/e23249017e672e81c94e6b7c37c8747fa640ea6e/claude-code/claude-code.json"
+checksum.sha256 = "8d5e11c412ffe05fccb63c3e29148ce8df6500ed3615abbf8b48c8483d356bee"
+
 [".config/matugen/templates/codex.tmTheme"]
 type = "file"
 url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/6aafce4c606a59031050b4efdef5c93047f9d8dc/codex/codex.tmTheme"
