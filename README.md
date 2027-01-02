@@ -110,7 +110,7 @@ On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the
 
 On macOS, hover over a window to focus it. `Cmd+H/J/K/L` crosses monitors at the edge.
 Add `Shift` to move the window directly to the adjacent monitor. If there is none in that direction, the window stays put.
-The pointer follows the focused window or its monitor if the workspace is empty.
+The pointer follows focus across windows and workspaces. On an empty workspace, it moves to that monitor.
 
 ### Linux only
 

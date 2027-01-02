@@ -25,6 +25,11 @@ default-root-container-orientation = 'auto'
 
 focus-follows-mouse.enabled = true
 
+# Ignore the callback's target if another keypress has already changed focus.
+on-focus-changed = [
+    'exec-and-forget env -u AEROSPACE_WINDOW_ID -u AEROSPACE_WORKSPACE osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"',
+]
+
 [key-mapping]
     preset = 'qwerty'
 
@@ -42,15 +47,17 @@ focus-follows-mouse.enabled = true
 # ────────────────────────────────────────
 [mode.main.binding]
 
-    cmd-h = ['focus --boundaries all-monitors-outer-frame left', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-j = ['focus --boundaries all-monitors-outer-frame down', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-k = ['focus --boundaries all-monitors-outer-frame up', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-l = ['focus --boundaries all-monitors-outer-frame right', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
+    # ── Focus (Cmd + H/J/K/L) ─────────────────────
+    cmd-h = 'focus --boundaries all-monitors-outer-frame left'
+    cmd-j = 'focus --boundaries all-monitors-outer-frame down'
+    cmd-k = 'focus --boundaries all-monitors-outer-frame up'
+    cmd-l = 'focus --boundaries all-monitors-outer-frame right'
 
-    cmd-shift-h = ['move-node-to-monitor --focus-follows-window left', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-shift-j = ['move-node-to-monitor --focus-follows-window down', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-shift-k = ['move-node-to-monitor --focus-follows-window up', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-shift-l = ['move-node-to-monitor --focus-follows-window right', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
+    # ── Move window across monitors (Cmd + Shift + H/J/K/L) ──
+    cmd-shift-h = 'move-node-to-monitor --focus-follows-window left'
+    cmd-shift-j = 'move-node-to-monitor --focus-follows-window down'
+    cmd-shift-k = 'move-node-to-monitor --focus-follows-window up'
+    cmd-shift-l = 'move-node-to-monitor --focus-follows-window right'
 
     # ── Swap workspace windows across monitors (Cmd + Option + H/J/K/L) ──
     cmd-alt-h = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" left'
