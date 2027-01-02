@@ -47,10 +47,10 @@ focus-follows-mouse.enabled = true
     cmd-k = ['focus --boundaries all-monitors-outer-frame up', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
     cmd-l = ['focus --boundaries all-monitors-outer-frame right', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
 
-    cmd-shift-h = ['move --boundaries all-monitors-outer-frame left || move-node-to-monitor --focus-follows-window left', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-shift-j = ['move --boundaries all-monitors-outer-frame down || move-node-to-monitor --focus-follows-window down', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-shift-k = ['move --boundaries all-monitors-outer-frame up || move-node-to-monitor --focus-follows-window up', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
-    cmd-shift-l = ['move --boundaries all-monitors-outer-frame right || move-node-to-monitor --focus-follows-window right', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
+    cmd-shift-h = ['move-node-to-monitor --focus-follows-window left', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
+    cmd-shift-j = ['move-node-to-monitor --focus-follows-window down', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
+    cmd-shift-k = ['move-node-to-monitor --focus-follows-window up', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
+    cmd-shift-l = ['move-node-to-monitor --focus-follows-window right', 'exec-and-forget osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"']
 
     # ── Swap workspace windows across monitors (Cmd + Option + H/J/K/L) ──
     cmd-alt-h = 'exec-and-forget "$HOME/.config/aerospace/swap-workspaces.sh" left'

@@ -103,13 +103,14 @@ On macOS, `Super` means `Cmd` and `Alt` means `Option`. On Linux, `Super` is the
 
 | Action | macOS | Linux |
 |---|---|---|
-| Move the window and keep focus | `Cmd+Shift+H/J/K/L` left/down/up/right | `Super+Shift+H/L` to the previous/next monitor |
+| Move the window to another monitor and keep focus | `Cmd+Shift+H/J/K/L` left/down/up/right | `Super+Shift+H/L` previous/next |
 | Toggle floating | `Cmd+Shift+Space` | `Super+V` |
 | Toggle the `magic` scratchpad | `Cmd+Option+S` | `Super+S` |
 | Move the window to `magic` | `Cmd+Option+Shift+S` | `Super+Shift+S` |
 
-On macOS, hover over a window to focus it. The focus and move shortcuts cross to an adjacent monitor at the edge.
-They keep the pointer inside the focused window or on its monitor if the workspace is empty.
+On macOS, hover over a window to focus it. `Cmd+H/J/K/L` crosses monitors at the edge.
+Add `Shift` to move the window directly to the adjacent monitor. If there is none in that direction, the window stays put.
+The pointer follows the focused window or its monitor if the workspace is empty.
 
 ### Linux only
 
