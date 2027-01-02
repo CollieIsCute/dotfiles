@@ -27,7 +27,13 @@ focus-follows-mouse.enabled = true
 
 # Ignore the callback's target if another keypress has already changed focus.
 on-focus-changed = [
-    'exec-and-forget env -u AEROSPACE_WINDOW_ID -u AEROSPACE_WORKSPACE osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js"',
+    '''exec-and-forget
+        unset AEROSPACE_WINDOW_ID AEROSPACE_WORKSPACE
+        cli=/opt/homebrew/bin/aerospace
+        [[ -x "$cli" ]] || cli=/usr/local/bin/aerospace
+        snapshot=$("$cli" eval 'echo -- %{window-id-native} && list-windows --workspace focused --format "%{window-id-native} %{window-layout}" || move-mouse monitor-lazy-center') || exit
+        [[ -z "$snapshot" ]] || exec /usr/bin/osascript -l JavaScript "$HOME/.config/aerospace/follow-focus.js" "$snapshot"
+    ''',
 ]
 
 [key-mapping]

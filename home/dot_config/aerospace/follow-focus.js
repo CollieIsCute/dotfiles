@@ -35,13 +35,7 @@ function destination(target, covers, mouse) {
     return center
 }
 
-function run() {
-    const app = Application.currentApplication()
-    app.includeStandardAdditions = true
-    const snapshot = app.doShellScript(
-        `aerospace eval 'echo -- %{window-id-native} && list-windows --workspace focused --format "%{window-id-native} %{window-layout}" || move-mouse monitor-lazy-center'`,
-        { alteringLineEndings: false }
-    ).trim()
+function run([snapshot]) {
     if (!snapshot) return
 
     const [focused, ...entries] = snapshot.split('\n')
